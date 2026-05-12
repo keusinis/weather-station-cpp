@@ -1,0 +1,39 @@
+WindSensor — the missing class
+==============================
+
+WindSensor is the third concrete class in the Sensor hierarchy. It models an
+anemometer-style sensor whose state is inherently two-dimensional: a wind
+speed (m/s) and a wind direction (degrees, 0 = north, 90 = east, ...). Both
+values are part of the measurement; neither one alone is "the" reading.
+
+The exact behavioural contract is encoded as unit tests T22–T26 in test.cpp.
+Make those tests pass and the class is correct.
+
+Files to edit
+-------------
+  - sensor.h         add the class declaration inside namespace Ip3, right
+                     after HumiditySensor. No method bodies in the header.
+  - wind_sensor.cpp  new file next to humidity_sensor.cpp, holding every
+                     method body.
+  - Makefile         add a wind_sensor.o rule (copy the humidity_sensor.o
+                     rule) and append wind_sensor.o to MODULE_OBJS.
+
+State
+-----
+Two private double fields: wind speed and wind direction. The id and
+location belong to the Sensor base class — do not duplicate them. The
+constructor should take, in order, the sensor id, the location, the wind
+speed, and the wind direction.
+
+Key behaviours
+--------------
+  - readValue() must throw Ip3::NotImplementedException. Wind cannot be
+    reduced to a single double; callers must use getSpeed() and
+    getDirection() instead. This is what earns WindSensor its slot as the
+    NotImplementedException-throwing implementation of the polymorphism
+    virtual. WeatherStation::snapshot() relies on it: it catches that
+    exception so a WindSensor sitting in the container is silently skipped
+    by aggregations rather than breaking them.
+  - getType() returns "wind".
+  - clone() returns std::unique_ptr<Sensor> holding a deep copy. This is the
+    Prototype hook used by the container's deep-copy path.

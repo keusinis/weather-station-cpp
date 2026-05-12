@@ -1,0 +1,15 @@
+# Build artifacts
+*.o
+*.a
+*.dSYM/
+
+# Test output
+log.txt
+
+# Assignment spec — not part of the submission
+IP3.pdf
+
+# Editor / OS noise
+.DS_Store
+.vscode/
+.idea/
